@@ -15,6 +15,12 @@ namespace chatbot_wpf.Models
         ScamTip,
         PrivacyTip,
         SafeBrowsingTip,
+        MultifactorTip,
+        MalwareTip,
+        DeviceSecurityTip,
+        BreachTip,
+        SocialEngineeringTip,
+        BackupTip,
         Exit,
         Empty,
         Unknown

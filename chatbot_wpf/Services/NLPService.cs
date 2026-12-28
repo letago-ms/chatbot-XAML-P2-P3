@@ -162,7 +162,8 @@ namespace chatbot_wpf.Services
                    "  [Reminders] 'Remind me to ... tomorrow' - Set a reminder\n" +
                    "  [Quiz] 'Start quiz' - Test your cybersecurity knowledge\n" +
                    "  [Log] 'Show activity log' - See recent activity\n" +
-                   "  [Chat] 'Tell me about passwords' - Ask about cybersecurity";
+                   "  [Chat] 'Tell me about passwords' - Ask about cybersecurity\n" +
+                   "  [Security] Ask about phishing, MFA, malware, ransomware, backups, breaches, devices, privacy, scams, or social engineering";
         }
     }
 }

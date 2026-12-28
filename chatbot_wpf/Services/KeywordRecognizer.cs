@@ -1,7 +1,7 @@
 ﻿using chatbot_wpf.Models;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Text.RegularExpressions;
 
 namespace chatbot_wpf.Services
 {
@@ -29,6 +29,25 @@ namespace chatbot_wpf.Services
                 { "browsing", Intent.SafeBrowsingTip },
                 { "browser", Intent.SafeBrowsingTip },
                 { "https", Intent.SafeBrowsingTip },
+                { "multi-factor", Intent.MultifactorTip },
+                { "multifactor", Intent.MultifactorTip },
+                { "two-factor", Intent.MultifactorTip },
+                { "two factor", Intent.MultifactorTip },
+                { "2fa", Intent.MultifactorTip },
+                { "mfa", Intent.MultifactorTip },
+                { "authentication app", Intent.MultifactorTip },
+                { "malware", Intent.MalwareTip },
+                { "virus", Intent.MalwareTip },
+                { "ransomware", Intent.MalwareTip },
+                { "device security", Intent.DeviceSecurityTip },
+                { "phone security", Intent.DeviceSecurityTip },
+                { "laptop security", Intent.DeviceSecurityTip },
+                { "data breach", Intent.BreachTip },
+                { "breached", Intent.BreachTip },
+                { "social engineering", Intent.SocialEngineeringTip },
+                { "impersonation", Intent.SocialEngineeringTip },
+                { "backup", Intent.BackupTip },
+                { "backups", Intent.BackupTip },
                 
                 // General (existing)
                 { "hello", Intent.Greeting },
@@ -51,7 +70,7 @@ namespace chatbot_wpf.Services
 
             foreach (var keyword in _keywordMap)
             {
-                if (lowerInput.Contains(keyword.Key))
+                if (ContainsKeyword(lowerInput, keyword.Key))
                 {
                     return keyword.Value;
                 }
@@ -67,7 +86,7 @@ namespace chatbot_wpf.Services
 
             foreach (var keyword in _keywordMap.Keys)
             {
-                if (lowerInput.Contains(keyword))
+                if (ContainsKeyword(lowerInput, keyword))
                 {
                     found.Add(keyword);
                 }
@@ -78,10 +97,17 @@ namespace chatbot_wpf.Services
 
         public bool ContainsCybersecurityTopic(string input)
         {
-            string[] topics = { "password", "scam", "privacy", "phishing", "browsing", "https" };
+            string[] topics = { "password", "scam", "privacy", "phishing", "browsing", "https",
+                                "malware", "virus", "ransomware", "multifactor", "two-factor",
+                                "backup", "breach", "device security", "social engineering" };
             string lowerInput = input.ToLower().Trim();
 
-            return topics.Any(t => lowerInput.Contains(t));
+            return topics.Any(t => ContainsKeyword(lowerInput, t));
+        }
+
+        private bool ContainsKeyword(string input, string keyword)
+        {
+            return Regex.IsMatch(input, $@"(?<!\w){Regex.Escape(keyword)}(?!\w)");
         }
     }
 }

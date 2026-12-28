@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Threading.Tasks;
 using chatbot_wpf.Models;
 using chatbot_wpf.Services;
 
@@ -83,20 +84,21 @@ namespace chatbot_wpf
             ChatScrollViewer.ScrollToBottom();
         }
 
-        private void SendButton_Click(object sender, RoutedEventArgs e)
+        private async void SendButton_Click(object sender, RoutedEventArgs e)
         {
-            ProcessUserInput();
+            await ProcessUserInput();
         }
 
-        private void InputTextBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        private async void InputTextBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
             if (e.Key == System.Windows.Input.Key.Enter)
             {
-                ProcessUserInput();
+                e.Handled = true;
+                await ProcessUserInput();
             }
         }
 
-        private void ProcessUserInput()
+        private async Task ProcessUserInput()
         {
             string userInput = InputTextBox.Text.Trim();
             InputTextBox.Clear();
@@ -210,13 +212,29 @@ namespace chatbot_wpf
                     lowerInput.Contains("phishing") ||
                     lowerInput.Contains("scam") ||
                     lowerInput.Contains("privacy") ||
-                    lowerInput.Contains("browsing"))
+                    lowerInput.Contains("browsing") ||
+                    lowerInput.Contains("malware") ||
+                    lowerInput.Contains("ransomware") ||
+                    lowerInput.Contains("two-factor") ||
+                    lowerInput.Contains("two factor") ||
+                    lowerInput.Contains("multifactor") ||
+                    lowerInput.Contains("mfa") ||
+                    lowerInput.Contains("backup") ||
+                    lowerInput.Contains("breach") ||
+                    lowerInput.Contains("device security") ||
+                    lowerInput.Contains("social engineering"))
                 {
                     if (lowerInput.Contains("password")) _favoriteTopic = "password";
                     else if (lowerInput.Contains("phishing")) _favoriteTopic = "phishing";
                     else if (lowerInput.Contains("scam")) _favoriteTopic = "scam";
                     else if (lowerInput.Contains("privacy")) _favoriteTopic = "privacy";
                     else if (lowerInput.Contains("browsing")) _favoriteTopic = "browsing";
+                    else if (lowerInput.Contains("malware") || lowerInput.Contains("ransomware")) _favoriteTopic = "malware";
+                    else if (lowerInput.Contains("two-factor") || lowerInput.Contains("two factor") || lowerInput.Contains("multifactor") || lowerInput.Contains("mfa")) _favoriteTopic = "multi-factor authentication";
+                    else if (lowerInput.Contains("backup")) _favoriteTopic = "backups";
+                    else if (lowerInput.Contains("breach")) _favoriteTopic = "data breaches";
+                    else if (lowerInput.Contains("device security")) _favoriteTopic = "device security";
+                    else if (lowerInput.Contains("social engineering")) _favoriteTopic = "social engineering";
                     _logService.Log("Favorite Topic", _favoriteTopic, "Memory");
                 }
 
@@ -251,6 +269,13 @@ namespace chatbot_wpf
             {
                 AppendChatbotMessage("I encountered an error. Please try again.");
                 _logService.Log("Error", ex.Message, "System");
+            }
+            finally
+            {
+                SendButton.Content = "Send  ›";
+                SendButton.IsEnabled = true;
+                InputTextBox.IsEnabled = true;
+                InputTextBox.Focus();
             }
         }
 

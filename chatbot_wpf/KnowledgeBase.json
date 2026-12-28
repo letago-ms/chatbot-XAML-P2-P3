@@ -1,0 +1,67 @@
+{
+  "phishing": [
+    "Treat unexpected links and attachments as suspicious, even when the message appears to come from someone you know.",
+    "Check the sender domain character by character and verify requests through a trusted channel, not by replying to the message.",
+    "Never enter credentials after following an unsolicited link. Open the service using a saved bookmark or type its address yourself.",
+    "Report phishing messages, then delete them. Reporting helps providers improve detection.",
+    "Be especially cautious of messages asking for urgency, secrecy, gift cards, passwords, or one-time codes."
+  ],
+  "password": [
+    "Use a unique, long passphrase for every important account and store it in a reputable password manager.",
+    "Turn on multi-factor authentication, preferably with an authenticator app or security key instead of SMS.",
+    "Never share a password or one-time code with support staff, friends, or callers. Legitimate staff will not ask for it.",
+    "Check whether an account supports passkeys. They resist phishing because there is no password to type into a fake site.",
+    "If you reuse a password, change it anywhere it was used and prioritize email, banking, and administrator accounts."
+  ],
+  "browsing": [
+    "HTTPS encrypts traffic in transit, but it does not prove that a website is honest. Check the domain and context too.",
+    "Keep your browser, extensions, operating system, and security software updated to receive vulnerability fixes.",
+    "Avoid installing software from pop-ups or unofficial download sites. Use the vendor's official website or app store.",
+    "Public Wi-Fi is not automatically unsafe, but avoid sensitive actions on unknown networks and use trusted cellular data when possible.",
+    "Review browser extensions regularly and remove anything you do not recognize or no longer need."
+  ],
+  "scam": [
+    "A scam often combines authority, urgency, and fear. Pause and verify before sending money or information.",
+    "Never share one-time passwords, recovery codes, or remote-access control with an unsolicited caller.",
+    "Search for an organization's official contact details yourself instead of using a number or link supplied by the caller.",
+    "If an offer requires secrecy, payment by gift card or cryptocurrency, or an upfront fee, treat it as a major warning sign.",
+    "If you paid a scammer, contact your bank immediately, preserve evidence, change affected passwords, and report the incident."
+  ],
+  "privacy": [
+    "Share the minimum personal information needed. A quiz, form, or app rarely needs your exact location, contacts, or date of birth.",
+    "Review app permissions and remove access to your microphone, camera, contacts, and location when it is not necessary.",
+    "Use separate email addresses for important accounts, shopping, and newsletters to reduce tracking and exposure.",
+    "Turn off public profile information and location history that you do not need, and review privacy settings after major updates.",
+    "A VPN can protect traffic from a local network, but it does not make you anonymous or protect you from phishing and malware."
+  ],
+  "multifactor": [
+    "Multi-factor authentication adds a second proof of identity. Enable it first on email, banking, password managers, and social accounts.",
+    "Authenticator apps and hardware security keys are generally stronger against phishing than text messages.",
+    "Save recovery codes in a secure offline location and never store them in a public note or share them with anyone."
+  ],
+  "malware": [
+    "Malware includes viruses, spyware, trojans, and ransomware. Keep software updated and install apps only from trusted sources.",
+    "Do not disable security protection just to install an unknown file. Scan suspicious attachments and ask your IT team if unsure.",
+    "Maintain tested backups of important files. A backup that is always connected can also be encrypted by ransomware."
+  ],
+  "device": [
+    "Use a screen lock, automatic updates, and device encryption. Do not leave an unlocked laptop or phone unattended.",
+    "Remove old accounts and apps from devices you no longer use, and factory-reset devices before selling or recycling them.",
+    "Keep administrator access separate from everyday use when possible, especially on computers used for sensitive work."
+  ],
+  "breach": [
+    "If a service reports a data breach, change the affected password immediately and anywhere it was reused.",
+    "Watch account activity, enable multi-factor authentication, and be alert for follow-up phishing using details from the breach.",
+    "A breach notification does not mean your device is infected, but it does mean you should review account security promptly."
+  ],
+  "socialengineering": [
+    "Social engineering attacks manipulate people rather than software. Verify unusual requests using a known phone number or process.",
+    "Do not let someone else's urgency override your normal security checks, even if they claim to be a manager or family member.",
+    "Limit information shared publicly because attackers can use job titles, travel plans, and relationships to make messages convincing."
+  ],
+  "backup": [
+    "Use the 3-2-1 approach: keep three copies, on two different media, with at least one copy offline or otherwise isolated.",
+    "Test restoring files from your backup. A backup is only useful if recovery works when you need it.",
+    "Protect backup accounts with unique passwords and multi-factor authentication."
+  ]
+}

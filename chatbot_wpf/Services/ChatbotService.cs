@@ -50,7 +50,10 @@ namespace chatbot_wpf.Services
             Intent intent = _keywordRecognizer.Recognize(userInput);
             if (intent == Intent.PasswordTip || intent == Intent.PhishingTip ||
                 intent == Intent.ScamTip || intent == Intent.PrivacyTip ||
-                intent == Intent.SafeBrowsingTip)
+                intent == Intent.SafeBrowsingTip || intent == Intent.MultifactorTip ||
+                intent == Intent.MalwareTip || intent == Intent.DeviceSecurityTip ||
+                intent == Intent.BreachTip || intent == Intent.SocialEngineeringTip ||
+                intent == Intent.BackupTip)
             {
                 string randomResponse = GetRandomResponseForIntent(intent);
                 if (randomResponse != null)
@@ -94,6 +97,12 @@ namespace chatbot_wpf.Services
                 case Intent.ScamTip: return _responseManager.GetRandomResponse("scam");
                 case Intent.PrivacyTip: return _responseManager.GetRandomResponse("privacy");
                 case Intent.SafeBrowsingTip: return _responseManager.GetRandomResponse("browsing");
+                case Intent.MultifactorTip: return _responseManager.GetRandomResponse("multifactor");
+                case Intent.MalwareTip: return _responseManager.GetRandomResponse("malware");
+                case Intent.DeviceSecurityTip: return _responseManager.GetRandomResponse("device");
+                case Intent.BreachTip: return _responseManager.GetRandomResponse("breach");
+                case Intent.SocialEngineeringTip: return _responseManager.GetRandomResponse("socialengineering");
+                case Intent.BackupTip: return _responseManager.GetRandomResponse("backup");
                 default: return null;
             }
         }
@@ -112,6 +121,12 @@ namespace chatbot_wpf.Services
                 case Intent.ScamTip: return "scam";
                 case Intent.PrivacyTip: return "privacy";
                 case Intent.SafeBrowsingTip: return "browsing";
+                case Intent.MultifactorTip: return "multifactor";
+                case Intent.MalwareTip: return "malware";
+                case Intent.DeviceSecurityTip: return "device";
+                case Intent.BreachTip: return "breach";
+                case Intent.SocialEngineeringTip: return "socialengineering";
+                case Intent.BackupTip: return "backup";
                 default: return "";
             }
         }

@@ -10,6 +10,9 @@
 
   <ItemGroup>
     <Folder Include="cs class\" />
+    <None Update="KnowledgeBase.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
